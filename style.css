@@ -526,3 +526,25 @@ html { scroll-padding-top: 88px; }
 
 /* headshot: thin accent ring */
 .mk-portrait img { outline: 2px solid var(--mk-accent); outline-offset: 6px; }
+
+/* ===== Fixed backdrop, two states: faint teal glow on the cream page, full glow inside the dark sheet ===== */
+.mk2-host { background: transparent; }
+.mk2-host::before { content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background: radial-gradient(55vmax 55vmax at 85% 15%, rgba(6, 117, 104, 0.09), rgba(6, 117, 104, 0) 62%), #f6f3ec; }
+.mk2-host .mk-projects { background: transparent; isolation: isolate; clip-path: inset(0 round 32px 32px 0 0); }
+.mk2-host .mk-projects::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(55vmax 55vmax at 85% 15%, rgba(6, 117, 104, 0.40), rgba(6, 117, 104, 0) 62%),
+    radial-gradient(45vmax 45vmax at 5% 95%, rgba(95, 224, 205, 0.14), rgba(95, 224, 205, 0) 60%),
+    var(--mk-dark); }
+
+/* Scroll-linked depth (native scroll-driven animations; browsers without them just show the static result above) */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes mk-recede { from { transform: none; opacity: 1; } to { transform: scale(0.97); opacity: 0.5; } }
+    @keyframes mk-drift { from { transform: translate3d(0, -4vh, 0); } to { transform: translate3d(0, 4vh, 0); } }
+    .mk2-host .mk-about { transform-origin: 50% 100%; animation: mk-recede linear both; animation-timeline: view(); animation-range: exit 30% exit 100%; }
+    .mk2-host .mk-projects { view-timeline: --sheet block; }
+    .mk2-host .mk-projects::before { inset: -6vh 0; animation: mk-drift linear both; animation-timeline: --sheet; animation-range: cover 0% cover 100%; }
+  }
+}
