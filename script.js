@@ -185,7 +185,7 @@
    active section with a sliding pill, pointer glow, smooth anchor scrolling. */
 (function () {
   "use strict";
-  var IDS = ["mk2-thread", "mk2-building", "mk2-record", "mk2-contact"];
+  var IDS = ["mk2-about", "mk2-building", "mk2-record", "mk2-contact"];
 
   function initNav() {
     var nav = document.querySelector(".mk2-nav");
