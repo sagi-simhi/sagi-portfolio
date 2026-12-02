@@ -591,3 +591,11 @@ a.mk2-chip2 svg { width: 15px; height: 15px; flex: none; }
 /* Country dropdown search: undo the form-field styling that leaks into the library's search box */
 .mk2-formcard .iti__search-input { margin-top: 0; padding: 10px 35px 10px 37px; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
 .mk2-formcard .iti__search-input:focus { box-shadow: none; }
+
+/* Country search: thin bottom-line focus cue instead of the thick outline (keeps a visible focus state) */
+.mk2-formcard .iti__search-input:focus-visible { outline: none; box-shadow: inset 0 -2px 0 #067568; }
+
+/* Mobile full-screen country list: it is attached to <body>, outside .mk, so it needs its own width and font */
+.iti.iti--detached-country-selector { width: auto; }
+.iti--fullscreen-popup { font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #17222e; }
+.iti--fullscreen-popup .iti__search-input { font-family: inherit; }
