@@ -557,3 +557,37 @@ html { scroll-padding-top: 88px; }
 /* Brand icons inside the Elsewhere pills (Bootstrap Icons, MIT) */
 a.mk2-chip2 { display: inline-flex; align-items: center; gap: 7px; }
 a.mk2-chip2 svg { width: 15px; height: 15px; flex: none; }
+
+/* Elsewhere badges: same treatment as the tool icons (bare brand-colour glyph, mono label, springy lift on hover) */
+.mk2-badges { display: grid; grid-template-columns: 1fr 1fr; }
+.mk2-badge { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 6px 10px; text-decoration: none; }
+.mk2-badge + .mk2-badge { border-left: 1px solid rgba(23, 34, 46, 0.10); }
+.mk2-badge svg { width: 30px; height: 30px; display: block; transition: transform 0.45s cubic-bezier(0.28, 1.6, 0.5, 1); }
+.mk2-badge[href*="linkedin.com"] svg { color: #0077b5; }
+.mk2-badge[href*="github.com"] svg { color: #181717; }
+.mk2-badge span { font-family: var(--mk-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.02em; color: var(--mk-muted); transition: color 0.2s ease; }
+.mk2-badge:hover span { color: var(--mk-ink); }
+@media (hover: hover) and (pointer: fine) { .mk2-badge:hover svg { transform: translateY(-7px) scale(1.06); } }
+@media (prefers-reduced-motion: reduce) { .mk2-badge:hover svg { transform: none; } }
+
+/* Contact form privacy notice: one visible sentence, "More about your data" arrow at the end of the same line, full detail inside a native <details> */
+.mk2-privacy { margin: 8px 0 18px; }
+.mk2-privacy > p.mk2-privacy-line { display: inline; margin: 0; }
+.mk2-privacy-more { display: inline; }
+.mk2-privacy-more summary { display: inline; font-size: 0.78rem; font-weight: 600; color: #067568; cursor: pointer; list-style: none; border-radius: 4px; white-space: nowrap; }
+.mk2-privacy-more summary::-webkit-details-marker { display: none; }
+.mk2-privacy-more summary::after { content: ""; display: inline-block; width: 6px; height: 6px; margin-left: 7px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform 0.2s ease; }
+.mk2-privacy-more[open] summary::after { transform: translateY(1px) rotate(-135deg); }
+.mk2-privacy-more summary:hover { text-decoration: underline; text-underline-offset: 3px; }
+.mk2-privacy-more summary:focus-visible { outline: 2px solid #067568; outline-offset: 3px; }
+.mk2-privacy-more > p.contact-privacy { display: block; margin: 10px 0 0; }
+@media (prefers-reduced-motion: reduce) { .mk2-privacy-more summary::after { transition: none; } }
+
+/* Legal pages: keep content above the fixed backdrop */
+.mk2-host.legal-shell > header,
+.mk2-host.legal-shell > main,
+.mk2-host.legal-shell > footer { position: relative; z-index: 1; }
+
+/* Country dropdown search: undo the form-field styling that leaks into the library's search box */
+.mk2-formcard .iti__search-input { margin-top: 0; padding: 10px 35px 10px 37px; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+.mk2-formcard .iti__search-input:focus { box-shadow: none; }
