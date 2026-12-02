@@ -548,3 +548,12 @@ html { scroll-padding-top: 88px; }
     .mk2-host .mk-projects::before { inset: -6vh 0; animation: mk-drift linear both; animation-timeline: --sheet; animation-range: cover 0% cover 100%; }
   }
 }
+
+/* Trim extra space below the contact section, keep footer above the fixed backdrop */
+.mk.mk2-host { margin-bottom: 0; }
+.mk section.mk2-contact { padding-bottom: 28px; }
+.mk2-host .site-footer { position: relative; z-index: 1; padding: 18px 22px 22px; }
+
+/* Brand icons inside the Elsewhere pills (Bootstrap Icons, MIT) */
+a.mk2-chip2 { display: inline-flex; align-items: center; gap: 7px; }
+a.mk2-chip2 svg { width: 15px; height: 15px; flex: none; }
