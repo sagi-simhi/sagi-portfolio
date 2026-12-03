@@ -599,3 +599,6 @@ a.mk2-chip2 svg { width: 15px; height: 15px; flex: none; }
 .iti.iti--detached-country-selector { width: auto; }
 .iti--fullscreen-popup { font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #17222e; }
 .iti--fullscreen-popup .iti__search-input { font-family: inherit; }
+
+/* Mobile full-screen country search: same thin focus line */
+.iti--fullscreen-popup .iti__search-input:focus-visible { outline: none; box-shadow: inset 0 -2px 0 #067568; }
